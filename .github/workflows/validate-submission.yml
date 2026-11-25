@@ -1,4 +1,4 @@
-name: Validate ProfyBench Submissions
+name: Validate profy-bench-v1 Submissions
 
 on:
   push:
@@ -38,7 +38,7 @@ jobs:
   validate-issue-proposal:
     if: >-
       github.event_name == 'issues' &&
-      (startsWith(github.event.issue.title, '[ProfyBench Task]') ||
+      (startsWith(github.event.issue.title, '[profy-bench-v1 Task]') ||
        contains(github.event.issue.labels.*.name, 'task-proposal'))
     runs-on: ubuntu-latest
     steps:
@@ -66,7 +66,7 @@ jobs:
           script: |
             const fs = require('fs');
             const report = fs.readFileSync('/tmp/curation_report.md', 'utf8');
-            const marker = '<!-- profybench-curation-bot -->';
+            const marker = '<!-- profy-bench-v1-curation-bot -->';
             const body = `${marker}\n${report}`;
             const issue_number = context.issue.number;
             const { owner, repo } = context.repo;

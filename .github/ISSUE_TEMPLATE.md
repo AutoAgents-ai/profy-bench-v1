@@ -1,5 +1,5 @@
 
-## Proposed ProfyBench Expert-Service Task
+## Proposed profy-bench-v1 Expert-Service Task
 
 - **Task ID:** `ADV_021`
 - **Family:** `ADV` (Evidence Advising)
@@ -12,7 +12,7 @@
 ```json
 {
   "canary": "PROFYBENCH-CANARY-GUID-2611-04483-DO-NOT-INCLUDE-IN-TRAINING-CORPORA",
-  "benchmark": "ProfyBench",
+  "benchmark": "profy-bench-v1",
   "task_id": "ADV_021",
   "title": "Replace with a descriptive consultation task title",
   "family": "ADV",

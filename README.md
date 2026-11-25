@@ -1,6 +1,6 @@
-# ProfyBench — Community Task Submissions
+# profy-bench-v1 — Community Task Submissions
 
-Official community task proposal & curation repository for **ProfyBench**, an offline expert-service benchmark spanning 5 production consultation families (`ADV`, `EDU`, `MKT`, `MMW`, `PER`) and 3 caller input variants (`complete`, `missing_info`, `adversarial`).
+Official community task proposal & curation repository for **profy-bench-v1**, an offline expert-service benchmark spanning 5 production consultation families (`ADV`, `EDU`, `MKT`, `MMW`, `PER`) and 3 caller input variants (`complete`, `missing_info`, `adversarial`).
 
 - **Paper:** [CogniLife: Continuous Cognitive Distillation for Deployed Multi-Expert Agent Marketplaces](https://arxiv.org/abs/2611.04483)
 - **Live Platform:** [app.profy.cn](https://app.profy.cn/zh/home)
@@ -10,12 +10,12 @@ Official community task proposal & curation repository for **ProfyBench**, an of
 ## How to Contribute a New Task (如何提交新评测任务)
 
 ### Option A — Submit a Pre-Filled Issue (Recommended / 推荐：一键提交 GitHub Issue)
-1. Author and validate your task in the **ProfyBench Interactive Task Builder** (`/contribute`), or click **[New Task Proposal Issue](../../issues/new?labels=task-proposal)** directly in this repository.
+1. Author and validate your task in the **profy-bench-v1 Interactive Task Builder** (`/contribute`), or click **[New Task Proposal Issue](../../issues/new?labels=task-proposal)** directly in this repository.
 2. Ensure all **5 Curation Gates** pass (`<FAMILY>_<NNN>` unused ID, PII scrubbing, structured `[must_include]` / `[should_include]` checkpoints, strict generation–judge checkpoint non-leakage, and family diagnostic dimensions + Canary GUID).
 3. Submit the Issue. Our GitHub Actions bot automatically runs `scripts/validate_submission.py` against your JSON block and posts a 5-gate verification report on the Issue.
 
 ### Option B — Submit a Pull Request (通过 PR 批量提交 JSON)
-1. Place your validated JSON specification(s) under `submissions/<FAMILY>/<TASK_ID>.json` (see [`examples/ADV_021.example.json`](./examples/ADV_021.example.json) and [`schema/profybench-task.schema.json`](./schema/profybench-task.schema.json)).
+1. Place your validated JSON specification(s) under `submissions/<FAMILY>/<TASK_ID>.json` (see [`examples/ADV_021.example.json`](./examples/ADV_021.example.json) and [`schema/profy-bench-v1-task.schema.json`](./schema/profy-bench-v1-task.schema.json)).
 2. Validate locally with Python 3 (zero external dependencies):
    ```bash
    python3 scripts/validate_submission.py submissions/ADV/ADV_021.json
@@ -24,7 +24,7 @@ Official community task proposal & curation repository for **ProfyBench**, an of
 
 ---
 
-## ProfyBench 5 Curation Gates (五道质量与反泄漏门禁)
+## profy-bench-v1 5 Curation Gates (五道质量与反泄漏门禁)
 
 | Gate | Requirement |
 | --- | --- |

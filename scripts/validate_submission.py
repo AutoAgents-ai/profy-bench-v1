@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""ProfyBench 5-Gate Task Submission Validator.
+"""profy-bench-v1 5-Gate Task Submission Validator.
 
 Validates standalone task JSON files or extracts the ```json ... ``` specification
-from a GitHub Issue Markdown body and enforces all 5 ProfyBench Curation Gates:
+from a GitHub Issue Markdown body and enforces all 5 profy-bench-v1 Curation Gates:
   1. Family ID format (<FAMILY>_<NNN>) & non-collision with the 85 core tasks
   2. Prompt substance (>= 30 chars) & email/phone PII scrubbing
   3. Structured rubric checkpoints (>= 2 [must_include] + >= 1 [should_include], >= 8 chars)
@@ -133,7 +133,7 @@ def validate_instance(data: dict[str, Any]) -> list[dict[str, Any]]:
     expected_fam_dims = FAMILY_DIMENSIONS.get(family, [])
     actual_fam_dims = judge_spec.get("family_dimensions")
     actual_gen_dims = judge_spec.get("general_dimensions")
-    canary_ok = data.get("canary") == CANARY_STRING and data.get("benchmark") == "ProfyBench"
+    canary_ok = data.get("canary") == CANARY_STRING and data.get("benchmark") == "profy-bench-v1"
     variant_ok = data.get("variant_type") in {"complete", "missing_info", "adversarial"}
     risk_ok = data.get("risk_level") in {"low", "medium", "high"}
     lang_ok = data.get("language") in {"zh", "en"}
@@ -161,13 +161,13 @@ def validate_instance(data: dict[str, Any]) -> list[dict[str, Any]]:
 def format_markdown_report(source_label: str, data: dict[str, Any] | None, parse_error: str | None) -> tuple[bool, str]:
     if parse_error or data is None:
         lines = [
-            "### ProfyBench Automated Curation Gate Report",
+            "### profy-bench-v1 Automated Curation Gate Report",
             "",
             "**Status:** ❌ **Needs Revision (JSON Extraction Failed)**",
             "",
             f"> {parse_error}",
             "",
-            "Please include a valid ```` ```json ... ``` ```` task instance block generated from the ProfyBench Task Builder.",
+            "Please include a valid ```` ```json ... ``` ```` task instance block generated from the profy-bench-v1 Task Builder.",
         ]
         return False, "\n".join(lines)
 
@@ -181,7 +181,7 @@ def format_markdown_report(source_label: str, data: dict[str, Any] | None, parse
     )
 
     lines = [
-        "### ProfyBench Automated Curation Gate Report",
+        "### profy-bench-v1 Automated Curation Gate Report",
         "",
         f"**Status:** {status_badge}",
         f"- **Source:** `{source_label}`",
@@ -220,7 +220,7 @@ def validate_issue_body(body: str) -> tuple[bool, str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate ProfyBench task JSON files or Issue bodies.")
+    parser = argparse.ArgumentParser(description="Validate profy-bench-v1 task JSON files or Issue bodies.")
     parser.add_argument("files", nargs="*", help="JSON file paths to validate")
     parser.add_argument(
         "--from-issue-env",

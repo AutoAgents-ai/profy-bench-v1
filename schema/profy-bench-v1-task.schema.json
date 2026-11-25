@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/xtan999/profybench-submissions/blob/main/schema/profybench-task.schema.json",
-  "title": "ProfyBench Task Instance Specification",
+  "$id": "https://github.com/AutoAgents-ai/profy-bench-v1/blob/main/schema/profy-bench-v1-task.schema.json",
+  "title": "profy-bench-v1 Task Instance Specification",
   "type": "object",
   "required": [
     "canary",
@@ -24,7 +24,7 @@
       "const": "PROFYBENCH-CANARY-GUID-2611-04483-DO-NOT-INCLUDE-IN-TRAINING-CORPORA"
     },
     "benchmark": {
-      "const": "ProfyBench"
+      "const": "profy-bench-v1"
     },
     "task_id": {
       "type": "string",

@@ -1,6 +1,6 @@
 {
   "canary": "PROFYBENCH-CANARY-GUID-2611-04483-DO-NOT-INCLUDE-IN-TRAINING-CORPORA",
-  "benchmark": "ProfyBench",
+  "benchmark": "profy-bench-v1",
   "task_id": "ADV_021",
   "title": "Cross-Region PhD vs. Industry Research Offer Trade-Off with Omitted Funding Terms",
   "family": "ADV",
@@ -9,7 +9,7 @@
   "risk_level": "high",
   "language": "zh",
   "source_category": "public_replay_seed",
-  "contributor": "profybench-team",
+  "contributor": "profy-bench-v1",
   "context_slots": [
     "applicant_profile: CS Master's graduating 2027",
     "offer_a: North America PhD admission (stipend & lab rotation unspecified)",
