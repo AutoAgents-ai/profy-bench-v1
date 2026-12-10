@@ -10,7 +10,7 @@ Official community task proposal & curation repository for **profy-bench-v1**, a
 ## How to Contribute a New Task (如何提交新评测任务)
 
 ### Option A — Submit a Pre-Filled Issue (Recommended / 推荐：一键提交 GitHub Issue)
-1. Author and validate your task in the **profy-bench-v1 Interactive Task Builder** (`/contribute`), or click **[New Task Proposal Issue](../../issues/new?labels=task-proposal)** directly in this repository.
+1. Open a **[New Task Proposal Issue](../../issues/new?labels=task-proposal)** and paste your task JSON into the template. Issues and Pull Requests are the submission path.
 2. Ensure all **5 Curation Gates** pass (`<FAMILY>_<NNN>` unused ID, PII scrubbing, structured `[must_include]` / `[should_include]` checkpoints, strict generation–judge checkpoint non-leakage, and family diagnostic dimensions + Canary GUID).
 3. Submit the Issue. Our GitHub Actions bot automatically runs `scripts/validate_submission.py` against your JSON block and posts a 5-gate verification report on the Issue.
 
@@ -43,3 +43,14 @@ Official community task proposal & curation repository for **profy-bench-v1**, a
 | `MKT` | Marketing | `platform_fit`, `audience_specific_rewriting` | `MKT_001` – `MKT_020` | `MKT_021+` |
 | `MMW` | Multimodal Workflow | `workflow_decomposition`, `text_image_consistency` | `MMW_001` – `MMW_015` | `MMW_016+` |
 | `PER` | Personalization | `style_fidelity`, `long_turn_coherence` | `PER_001` – `PER_010` | `PER_011+` |
+
+## License (许可)
+
+Two licences, split by path. The grant is [`LICENSE`](./LICENSE).
+
+| Material | Paths | Licence |
+| --- | --- | --- |
+| Tooling and the 5-gate validator | `scripts/`, `.github/workflows/` | MIT |
+| Schema, docs, examples, and accepted community tasks | `schema/`, `examples/`, `submissions/`, `README.md` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+Opening an Issue or Pull Request with a task JSON offers that task under CC BY 4.0.
